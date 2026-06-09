@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Сабти силлабус{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>{% if object %}Таҳрири силлабус{% else %}Иловаи силлабус{% endif %}</h2>
+  <form method="post" class="grid-form">
+    {% csrf_token %}
+    {% for field in form %}
+      <label class="{% if field.name == 'goal' %}full{% endif %}">
+        {{ field.label }}
+        {{ field }}
+        {{ field.errors }}
+      </label>
+    {% endfor %}
+    <div class="full actions">
+      <button type="submit">Нигоҳ доштан</button>
+      <a class="button secondary" href="{% url 'syllabus:list' %}">Бозгашт</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

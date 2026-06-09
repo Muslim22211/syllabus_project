@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <p><a href="{{ syllabus.get_absolute_url }}">← {{ syllabus.subject }}</a></p>
+  <h2>{{ title }}</h2>
+  <form method="post" class="grid-form">
+    {% csrf_token %}
+    {% for field in form %}
+      <label class="{% if field.name == 'title' or field.name == 'description' or field.name == 'questions' %}full{% endif %}">
+        {{ field.label }}
+        {{ field }}
+        {{ field.errors }}
+      </label>
+    {% endfor %}
+    <div class="full actions">
+      <button type="submit">Нигоҳ доштан</button>
+      <a class="button secondary" href="{{ syllabus.get_absolute_url }}">Бозгашт</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

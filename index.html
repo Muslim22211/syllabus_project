@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Силлабуси электронӣ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Системаи идоракунии силлабус</p>
+      <h1>Силлабуси электронӣ</h1>
+      <p>Маълумоти фан, омӯзгор ва мавзӯъҳоро илова, таҳрир ва нигоҳдорӣ кунед.</p>
+    </div>
+    <div class="hero-actions">
+      <button id="exportBtn" type="button">Содирот JSON</button>
+      <label class="import-label">
+        Воридот JSON
+        <input id="importInput" type="file" accept="application/json">
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <div class="section-title">
+        <h2>Маълумоти умумӣ</h2>
+        <button id="saveGeneralBtn" type="button">Нигоҳ доштан</button>
+      </div>
+      <form id="generalForm" class="grid-form">
+        <label>Номи фан<input name="subject" required></label>
+        <label>Рамзи фан<input name="code"></label>
+        <label>Факултет<input name="faculty"></label>
+        <label>Кафедра<input name="department"></label>
+        <label>Омӯзгор<input name="teacher"></label>
+        <label>Телефон<input name="phone"></label>
+        <label>Кредит<input name="credits" type="number" min="0"></label>
+        <label>Семестр<input name="semester"></label>
+        <label class="full">Мақсад ва вазифаҳо<textarea name="goal" rows="5"></textarea></label>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2 id="topicFormTitle">Иловаи мавзӯъ</h2>
+        <button id="resetTopicBtn" type="button" class="secondary">Тоза кардан</button>
+      </div>
+      <form id="topicForm" class="grid-form">
+        <input type="hidden" name="id">
+        <label>№<input name="number" type="number" min="1" required></label>
+        <label>Соат<input name="hours" type="number" min="0" step="0.5"></label>
+        <label class="full">Мавзӯъ<input name="title" required></label>
+        <label class="full">Тавсиф<textarea name="description" rows="4"></textarea></label>
+        <label class="full">Саволҳои санҷишӣ<textarea name="questions" rows="4" placeholder="Ҳар саволро дар сатри нав нависед"></textarea></label>
+        <button type="submit" class="primary full">Сабт кардани мавзӯъ</button>
+      </form>
+    </section>
+
+    <section class="card full-width">
+      <div class="section-title">
+        <h2>Рӯйхати мавзӯъҳо</h2>
+        <input id="searchInput" class="search" placeholder="Ҷустуҷӯ...">
+      </div>
+      <div id="topicsList" class="topics-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

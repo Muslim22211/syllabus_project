@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ syllabus.subject }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="section-title">
+    <div>
+      <h2>{{ syllabus.subject }}</h2>
+      <p>{{ syllabus.teacher }}{% if syllabus.phone %} | {{ syllabus.phone }}{% endif %}</p>
+    </div>
+    <div class="actions">
+      <a class="button secondary" href="{% url 'syllabus:update' syllabus.pk %}">Таҳрир</a>
+      <a class="button" href="{% url 'syllabus:topic_create' syllabus.pk %}">+ Мавзӯъ</a>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div><strong>Рамзи фан:</strong> {{ syllabus.code|default:'-' }}</div>
+    <div><strong>Факултет:</strong> {{ syllabus.faculty|default:'-' }}</div>
+    <div><strong>Кафедра:</strong> {{ syllabus.department|default:'-' }}</div>
+    <div><strong>Кредит:</strong> {{ syllabus.credits|default:'-' }}</div>
+    <div><strong>Семестр:</strong> {{ syllabus.semester|default:'-' }}</div>
+  </div>
+
+  {% if syllabus.goal %}
+    <h3>Мақсад ва вазифаҳо</h3>
+    <p class="preline">{{ syllabus.goal }}</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="section-title">
+    <h2>Мавзӯъҳо</h2>
+    <a class="button" href="{% url 'syllabus:topic_create' syllabus.pk %}">Иловаи мавзӯъ</a>
+  </div>
+
+  {% if syllabus.topics.all %}
+    <div class="list">
+      {% for topic in syllabus.topics.all %}
+        <article class="list-item topic">
+          <div>
+            <h3>{{ topic.number }}. {{ topic.title }}</h3>
+            <p>Соат: {{ topic.hours }}</p>
+            {% if topic.description %}<p class="preline">{{ topic.description }}</p>{% endif %}
+            {% if topic.questions %}
+              <h4>Саволҳои санҷишӣ</h4>
+              <p class="preline">{{ topic.questions }}</p>
+            {% endif %}
+          </div>
+          <div class="actions">
+            <a class="button secondary" href="{% url 'syllabus:topic_update' topic.pk %}">Таҳрир</a>
+            <a class="button danger" href="{% url 'syllabus:topic_delete' topic.pk %}">Нест кардан</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">Барои ин силлабус ҳоло мавзӯъ илова нашудааст.</div>
+  {% endif %}
+</section>
+{% endblock %}

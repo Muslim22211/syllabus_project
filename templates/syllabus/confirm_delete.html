@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Тасдиқи несткунӣ{% endblock %}
+
+{% block content %}
+<section class="card narrow">
+  <h2>Нест кардан?</h2>
+  <p>Шумо мехоҳед «{{ object }}»-ро нест кунед?</p>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button class="danger" type="submit">Ҳа, нест кардан</button>
+    <a class="button secondary" href="{% if object.syllabus %}{{ object.syllabus.get_absolute_url }}{% else %}{% url 'syllabus:list' %}{% endif %}">Не, бозгашт</a>
+  </form>
+</section>
+{% endblock %}
